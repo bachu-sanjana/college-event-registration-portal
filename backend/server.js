@@ -290,18 +290,27 @@ app.post("/admin/events", checkAdmin, (req, res) => {
 app.delete("/admin/events/:id", checkAdmin, (req, res) => {
   const eventId = req.params.id;
 
-  const sql = "DELETE FROM events WHERE id = ?";
+  const deleteRegistrationsSql =
+    "DELETE FROM registrations WHERE event_id = ?";
 
-  db.query(sql, [eventId], (err, result) => {
+  db.query(deleteRegistrationsSql, [eventId], (err) => {
     if (err) {
       return res.status(500).send("Database error");
     }
 
-    if (result.affectedRows === 0) {
-      return res.status(404).send("Event not found");
-    }
+    const deleteEventSql = "DELETE FROM events WHERE id = ?";
 
-    res.send("Event deleted successfully");
+    db.query(deleteEventSql, [eventId], (err, result) => {
+      if (err) {
+        return res.status(500).send("Database error");
+      }
+
+      if (result.affectedRows === 0) {
+        return res.status(404).send("Event not found");
+      }
+
+      res.send("Event and registrations deleted successfully");
+    });
   });
 });
 app.put("/admin/events/:id", checkAdmin, (req, res) => {

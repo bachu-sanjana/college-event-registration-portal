@@ -30,12 +30,19 @@ function Login() {
               }),
             });
 
-          const data = await response.json();
-            localStorage.setItem("role", data.role);
-        localStorage.setItem("user_id", data.user_id);
+            if (!response.ok) {
+              const errorMessage = await response.text();
+              alert(errorMessage);
+              return;
+            }
 
-        alert(data.message);
-        window.location.href = "/";
+            const data = await response.json();
+
+            localStorage.setItem("role", data.role);
+            localStorage.setItem("user_id", data.user_id);
+
+            alert(data.message);
+            window.location.href = "/";
           }}
         >
           <label>Email</label>
@@ -43,6 +50,7 @@ function Login() {
             type="email"
             name="email"
             placeholder="Enter your email"
+            required
           />
 
           <label>Password</label>
@@ -50,6 +58,7 @@ function Login() {
             type="password"
             name="password"
             placeholder="Enter your password"
+            required
           />
 
           <button type="submit">Login</button>

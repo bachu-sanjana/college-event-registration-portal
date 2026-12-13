@@ -1,5 +1,6 @@
 function Navbar() {
   const isLoggedIn = localStorage.getItem("user_id");
+  const role = localStorage.getItem("role");
 
   const logout = () => {
     localStorage.removeItem("user_id");
@@ -18,12 +19,16 @@ function Navbar() {
       <div className="nav-links">
         <a href="/">Home</a>
         <a href="/events">Events</a>
-        
-{isLoggedIn && (
-  <a href="/my-registrations">My Registrations</a>
-)}
 
-<a href="/#about">About</a>
+        {isLoggedIn && (
+          <a href="/my-registrations">My Registrations</a>
+        )}
+
+        {role === "admin" && (
+          <a href="/admin">Admin Dashboard</a>
+        )}
+
+        <a href="/#about">About</a>
 
         {!isLoggedIn ? (
           <>
